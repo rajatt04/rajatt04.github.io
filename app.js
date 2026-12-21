@@ -680,21 +680,34 @@ const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').m
 
 function bindCursorTargets(root = document) {
   if (!hasFinePointer || !cursorEl) return;
-  $$('[data-cursor]', root).forEach((el) => {
+  const labelSelectors = '.project-card, .hero-visual, .hero-stage, .spotlight-row__media, .archive-item__thumb';
+
+  $$('a, button, [role="button"], [data-cursor]', root).forEach((el) => {
     if (el.dataset.cursorBound) return;
     el.dataset.cursorBound = '1';
+    const isLargeVisual = el.matches(labelSelectors);
+
     el.addEventListener('mouseenter', () => {
-      cursorLabel.textContent = el.dataset.cursor;
-      cursorEl.classList.add('is-label');
+      if (isLargeVisual && el.dataset.cursor) {
+        cursorLabel.textContent = el.dataset.cursor;
+        cursorEl.classList.remove('is-hover');
+        cursorEl.classList.add('is-label');
+      } else {
+        cursorEl.classList.remove('is-label');
+        cursorEl.classList.add('is-hover');
+      }
     });
+
     el.addEventListener('mouseleave', () => {
-      cursorEl.classList.remove('is-label');
+      cursorEl.classList.remove('is-label', 'is-hover');
     });
   });
 }
 
 function initCursor() {
   if (!hasFinePointer || !cursorEl) return;
+  document.body.classList.add('has-custom-cursor');
+
   window.addEventListener('mousemove', (e) => {
     cursorEl.style.left = `${e.clientX}px`;
     cursorEl.style.top = `${e.clientY}px`;

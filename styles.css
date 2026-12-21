@@ -1682,50 +1682,70 @@ a.chip--solid:hover {
 }
 
 /* =========================================================
-   Custom Exclusion Cursor (Desktop Pointer Only)
-   Offset floating pill avoids obscuring hovered controls
+   Google Design-Style Exclusion Cursor (Desktop Only)
+   Replaces native cursor on fine-pointer devices; expands on
+   small controls and shows centered label pills on large media.
    ========================================================= */
 .cursor {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+
   .cursor {
     position: fixed;
     top: 0;
     left: 0;
-    width: 14px;
-    height: 14px;
+    width: 20px;
+    height: 20px;
     border-radius: 999px;
-    background: #fae366;
-    border: 1.5px solid #12110c;
+    background: #ffffff;
+    mix-blend-mode: exclusion;
     pointer-events: none;
     z-index: 300;
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: translate(16px, 16px);
+    transform: translate(-50%, -50%);
     opacity: 0;
-    transition: width 0.2s ease, height 0.2s ease, padding 0.2s ease, opacity 0.18s ease, background-color 0.2s ease;
+    transition: width 0.22s var(--ease-morph), height 0.22s var(--ease-morph), padding 0.22s var(--ease-morph), opacity 0.16s ease, background-color 0.2s ease, mix-blend-mode 0s;
+    will-change: left, top, width, height;
   }
 
   .cursor.is-visible {
-    opacity: 0.92;
+    opacity: 1;
+  }
+
+  .cursor.is-hover {
+    width: 38px;
+    height: 38px;
   }
 
   .cursor.is-label {
     width: auto;
-    height: 26px;
-    padding: 0 11px;
-    background: #12110c;
-    border: 1.5px solid #fae366;
+    height: 30px;
+    padding: 0 14px;
+    background: #ffffff;
+    mix-blend-mode: exclusion;
   }
 
   .cursor__label {
-    font-size: 0.62rem;
-    font-weight: 800;
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
-    color: #fae366;
+    color: #000000;
     opacity: 0;
     white-space: nowrap;
     transition: opacity 0.12s ease;
