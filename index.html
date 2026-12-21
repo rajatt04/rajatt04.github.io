@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rajat Kevat — Android Developer &amp; Product Builder</title>
+  <meta name="description" content="Portfolio of Rajat Kevat (@rajatt04) — Android Developer crafting Kotlin, Jetpack Compose & Material 3 apps including Creamie, FitByKit, Dopamine, ReTailX, and StudyMate." />
+  <meta name="theme-color" content="#12110c" id="metaThemeColor" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rajat Kevat — Android Developer" />
+  <meta property="og:description" content="Explore pinned Kotlin, Jetpack Compose, and Material 3 Android apps built by Rajat Kevat (@rajatt04)." />
+  <meta property="og:url" content="https://rajatt04.github.io" />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/123183279?v=4" />
+
+  <!-- Minimal geometric R favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312110c'/%3E%3Cpath d='M20 46V18h14c6.6 0 11 4.1 11 10.2 0 4.5-2.4 8-6.4 9.5L46 46h-8.4l-6.4-7.4H27V46h-7zm7-13.6h6.4c2.8 0 4.6-1.7 4.6-4.2 0-2.5-1.8-4.1-4.6-4.1H27v8.3z' fill='%23fae366'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Roboto Flex (expressive display headings) + Lexend (small/body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Roboto+Flex:opsz,wdth,wght@8..144,100..125,500..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <!-- Custom desktop exclusion cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#top" class="wordmark" data-cursor="TOP">
+        <strong>Rajat</strong> <span>Kevat</span>
+      </a>
+
+      <nav class="header-links" aria-label="Primary">
+        <a href="#pinned" data-cursor="WORK">Pinned</a>
+        <a href="#spotlights" data-cursor="READ">Spotlights</a>
+        <a href="#archive" data-cursor="MORE">Archive</a>
+        <a href="#connect" data-cursor="SAY HI">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchOpenBtn" type="button" aria-label="Search projects" data-cursor="SEARCH">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuDrawer" data-cursor="MENU">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-Side Editorial Menu Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="menu-drawer" id="menuDrawer" aria-hidden="true" aria-label="Site navigation">
+    <div class="menu-drawer__top">
+      <span class="eyebrow">rajatt04.github.io</span>
+      <button class="menu-drawer__close" id="menuClose" type="button" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="menu-drawer__nav">
+      <li><a href="#pinned" data-drawer-link>Pinned Work</a></li>
+      <li><a href="#spotlights" data-drawer-link>Spotlights</a></li>
+      <li><a href="#archive" data-drawer-link>Archive</a></li>
+      <li><a href="#connect" data-drawer-link>About &amp; Connect</a></li>
+    </ul>
+
+    <div class="menu-drawer__meta">
+      <div class="menu-drawer__bio">
+        <img src="assets/avatar.jpg" alt="Rajat Kevat GitHub avatar" class="avatar avatar--sm" />
+        <div>
+          <p class="menu-drawer__name">Rajat Kevat</p>
+          <p class="menu-drawer__role">Android Developer · Open for opportunities</p>
+        </div>
+      </div>
+
+      <div class="menu-drawer__cols">
+        <div>
+          <p class="eyebrow eyebrow--muted">Profiles</p>
+          <a href="https://github.com/rajatt04" target="_blank" rel="noopener noreferrer" class="underline-link">GitHub ↗</a>
+          <a href="https://www.instagram.com/losttless" target="_blank" rel="noopener noreferrer" class="underline-link">Instagram ↗</a>
+          <a href="mailto:kevatrajat29@gmail.com" class="underline-link">Email ↗</a>
+        </div>
+        <div>
+          <p class="eyebrow eyebrow--muted">Featured APKs</p>
+          <a href="https://github.com/rajatt04/Creamie/releases/latest" target="_blank" rel="noopener noreferrer" class="underline-link">Creamie v2.0 ↗</a>
+          <a href="https://github.com/rajatt04/Dopamine/releases/latest" target="_blank" rel="noopener noreferrer" class="underline-link">Dopamine v1.0 ↗</a>
+          <a href="https://github.com/rajatt04/FitByKit/releases/latest" target="_blank" rel="noopener noreferrer" class="underline-link">FitByKit v2.0 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-drawer__footer">
+      <span class="monogram" aria-hidden="true">R</span>
+      <span>Built for GitHub Pages</span>
+    </div>
+  </aside>
+
+  <!-- Instant Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden aria-modal="true" role="dialog" aria-label="Search portfolio projects">
+    <div class="search-overlay__panel">
+      <div class="search-overlay__bar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search apps, stacks (Compose, Hilt, Gemini AI, Next.js)..." autocomplete="off" />
+        <button class="chip chip--pill" id="searchCloseBtn" type="button">Esc</button>
+      </div>
+      <div class="search-overlay__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 1. DARK EDITORIAL HERO -->
+    <section class="section section--dark hero" data-theme="dark">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Android Developer · @rajatt04</span>
+            <h1 class="display-title">Apps built with craft &amp; motion</h1>
+            <p class="hero-subtitle">
+              I’m <strong>Rajat Kevat</strong> — designing and engineering native Android experiences with Kotlin, Jetpack Compose, and Material Design 3. Five shipped apps, real users, open source on GitHub.
+            </p>
+            <div class="hero-cta">
+              <a href="#pinned" class="chip chip--pill chip--solid" data-cursor="SCROLL">Explore pinned work</a>
+              <a href="https://github.com/rajatt04" target="_blank" rel="noopener noreferrer" class="chip chip--rect" data-cursor="GITHUB">github.com/rajatt04 ↗</a>
+            </div>
+          </div>
+
+          <!-- Layered real app showcase on warm editorial color blocks -->
+          <div class="hero-visual reveal" data-cursor="VIEW">
+            <div class="hero-stage" role="group" aria-label="Preview of flagship Android apps Creamie, Dopamine, and FitByKit">
+              <div class="stage-tile stage-tile--yellow" aria-hidden="true"></div>
+              <div class="stage-tile stage-tile--mint" aria-hidden="true"></div>
+              <div class="stage-tile stage-tile--peach" aria-hidden="true"></div>
+
+              <button type="button" class="hero-phone hero-phone--left" data-open-project="dopamine" aria-label="Open Dopamine case study">
+                <img src="assets/dopamine/screen-1.jpg" alt="Dopamine YouTube client home feed" />
+                <span class="phone-tag">Dopamine</span>
+              </button>
+
+              <button type="button" class="hero-phone hero-phone--center" data-open-project="creamie" aria-label="Open Creamie case study">
+                <img src="assets/creamie/screen-4.jpg" alt="Creamie wallpaper collections screen" />
+                <span class="phone-tag">Creamie</span>
+              </button>
+
+              <button type="button" class="hero-phone hero-phone--right" data-open-project="fitbykit" aria-label="Open FitByKit case study">
+                <img src="assets/fitbykit/screen-1.jpg" alt="FitByKit fitness dashboard screen" />
+                <span class="phone-tag">FitByKit</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal hairline stat strip (real verified GitHub numbers) -->
+        <dl class="hero-stats reveal" aria-label="GitHub highlights">
+          <div>
+            <dt>Pinned Apps</dt>
+            <dd>5</dd>
+          </div>
+          <div>
+            <dt>GitHub Stars</dt>
+            <dd id="statStars">49</dd>
+          </div>
+          <div>
+            <dt>APK Downloads</dt>
+            <dd id="statDownloads">784+</dd>
+          </div>
+          <div>
+            <dt>Contributions / yr</dt>
+            <dd>249</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. LIGHT EDITORIAL PINNED PROJECTS GRID (3-column Google Design grid) -->
+    <section class="section section--light pinned-section" id="pinned" data-theme="light">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Pinned on GitHub · 5 Projects</span>
+            <h2>Featured Work</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter pinned projects">
+            <button class="chip chip--pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="chip chip--pill" type="button" role="tab" aria-selected="false" data-filter="compose">Compose</button>
+            <button class="chip chip--pill" type="button" role="tab" aria-selected="false" data-filter="mvvm">MVVM</button>
+            <button class="chip chip--pill" type="button" role="tab" aria-selected="false" data-filter="cloud">Cloud &amp; AI</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="pinnedGrid" aria-live="polite">
+          <!-- Populated dynamically by app.js from verified GitHub data -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LIGHT EDITORIAL SPOTLIGHTS (alternating 2-col story rows like design.google) -->
+    <section class="section section--light spotlights-section" id="spotlights" data-theme="light">
+      <div class="container">
+        <div class="section-head section-head--compact reveal">
+          <div>
+            <span class="eyebrow">Deep Dives</span>
+            <h2>Inside the Craft</h2>
+          </div>
+          <p class="section-lead">How architecture, Material 3 tokens, and real-world constraints shape each pinned release.</p>
+        </div>
+
+        <div class="spotlights-list" id="spotlightsList">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DARK EDITORIAL ARCHIVE (Google Design 2-column square→circle hover list) -->
+    <section class="section section--dark archive-section" id="archive" data-theme="dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Web &amp; Experiments</span>
+            <h2>Archive</h2>
+          </div>
+          <p class="section-lead">More repositories across Next.js, PHP/MySQL, Python, and full-stack tooling.</p>
+        </div>
+
+        <div class="archive-grid" id="archiveGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DARK CONNECT & ABOUT -->
+    <section class="section section--dark connect-section" id="connect" data-theme="dark">
+      <div class="container">
+        <div class="connect-grid reveal">
+          <div class="connect-profile">
+            <img src="assets/avatar.jpg" alt="Rajat Kevat" class="avatar avatar--lg" />
+            <div>
+              <span class="eyebrow">Open to Opportunities</span>
+              <h2>Let’s build something sharp together.</h2>
+              <p class="connect-copy">
+                Whether you need a native Kotlin &amp; Jetpack Compose app, a Material 3 UI system, or a clean full-stack web experience, I’m always excited to ship thoughtful products.
+              </p>
+            </div>
+          </div>
+
+          <div class="connect-actions">
+            <button type="button" class="chip chip--pill chip--solid" id="copyEmailBtn" data-cursor="COPY">
+              kevatrajat29@gmail.com
+            </button>
+            <a href="https://github.com/rajatt04" target="_blank" rel="noopener noreferrer" class="chip chip--rect" data-cursor="GITHUB">
+              GitHub ↗
+            </a>
+            <a href="https://www.instagram.com/losttless" target="_blank" rel="noopener noreferrer" class="chip chip--pill" data-cursor="INSTA">
+              @losttless ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Google Design-style Footer -->
+  <footer class="site-footer section--dark" data-theme="dark">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="monogram" aria-hidden="true">R</span>
+        <span class="site-footer__note">Rajat Kevat · 2026</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="https://github.com/rajatt04" target="_blank" rel="noopener noreferrer" class="underline-link">GitHub</a>
+        <a href="mailto:kevatrajat29@gmail.com" class="underline-link">Email</a>
+        <a href="https://design.google/" target="_blank" rel="noopener noreferrer" class="underline-link">Design inspiration</a>
+        <a href="#top" class="underline-link">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Editorial Case Study Modal -->
+  <div class="modal" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__sheet">
+      <div class="modal__header">
+        <div class="modal__chips" id="modalChips"></div>
+        <button class="modal__close" id="modalCloseBtn" type="button" aria-label="Close project details" data-cursor="CLOSE">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__gallery" id="modalGallery">
+          <div class="carousel">
+            <button class="carousel__btn carousel__btn--prev" id="carouselPrev" type="button" aria-label="Previous screenshot" data-cursor="PREV">‹</button>
+            <div class="carousel__stage" id="carouselStage">
+              <img id="carouselImg" src="" alt="" />
+            </div>
+            <button class="carousel__btn carousel__btn--next" id="carouselNext" type="button" aria-label="Next screenshot" data-cursor="NEXT">›</button>
+          </div>
+          <div class="carousel__dots" id="carouselDots" aria-label="Screenshot navigation"></div>
+          <p class="carousel__caption" id="carouselCaption"></p>
+        </div>
+
+        <div class="modal__content">
+          <span class="eyebrow" id="modalEyebrow"></span>
+          <h2 id="modalTitle"></h2>
+          <p class="modal__summary" id="modalSummary"></p>
+
+          <dl class="modal__metrics" id="modalMetrics"></dl>
+
+          <div class="modal__block">
+            <h3>Key Features</h3>
+            <ul class="feature-list" id="modalFeatures"></ul>
+          </div>
+
+          <div class="modal__block">
+            <h3>Architecture &amp; Stack</h3>
+            <p class="modal__arch" id="modalArch"></p>
+            <div class="stack-row" id="modalStack"></div>
+          </div>
+
+          <div class="modal__actions" id="modalActions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
