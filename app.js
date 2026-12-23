@@ -484,7 +484,8 @@ function openProjectModal(projectId) {
 
   $('#modalActions').innerHTML = `
     <a href="${p.releaseUrl}" target="_blank" rel="noopener noreferrer" class="chip chip--pill chip--accent">Download APK (${p.apkSize}) ↗</a>
-    <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="chip chip--rect chip--solid">View on GitHub ↗</a>
+    <a href="projects/${p.id}.html" class="chip chip--rect">Case Study →</a>
+    <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="chip chip--rect chip--solid">GitHub ↗</a>
   `;
 
   $('#modalGallery').style.background = p.cardBg;
